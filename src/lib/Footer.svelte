@@ -1,5 +1,7 @@
 <script>
 import { sync_time, } from '$lib/data/version.json';
+import { clear_caches, } from '$lib/fetch-data.js';
+
 export let refs = [];
 export let time = false;
 </script>
@@ -13,6 +15,7 @@ export let time = false;
 <footer class="footer">
 	{#if time}
 		<time class="update-time">{time === true ? sync_time : time}</time>
+		<button on:click={clear_caches} class="clear-btn">clear cache</button>
 	{/if}
 
 	<slot />
@@ -62,7 +65,7 @@ export let time = false;
 }
 
 .update-time {
-	position: absolute;
+	/* position: absolute; */
 	opacity: 0.5;
 	font-family: monospace;
 	font-size: small;
@@ -71,5 +74,9 @@ export let time = false;
 	&::before {
 		content: 'Latest update: ';
 	}
+}
+
+.clear-btn:not(:hover) {
+	opacity: 0.5;
 }
 </style>
