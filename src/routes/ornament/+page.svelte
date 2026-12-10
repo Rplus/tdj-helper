@@ -7,7 +7,6 @@ import Filter from './Filter.svelte';
 import Footer from '$lib/Footer.svelte';
 import Item from './Item.svelte';
 import StateHint from '$lib/State.svelte';
-console.log(111, data);
 </script>
 
 <div class="workspace">
