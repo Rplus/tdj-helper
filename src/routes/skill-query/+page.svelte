@@ -24,8 +24,8 @@
 	}
 
 	onMount(() => {
-		let roles_data = structuredClone(roles_with_basic_skill);
-		for (let role of roles_data) {
+		let _roles_data = structuredClone(roles_with_basic_skill);
+		for (let role of _roles_data) {
 
 			let _other_skills = role_other_skills[role.pinyin];
 			if (!_other_skills) {
@@ -67,7 +67,7 @@
 			role.career = role_info.career;
 		}
 
-		roles = roles_data;
+		roles = _roles_data;
 	});
 
 	function query(_kwd = '', _roles) {
