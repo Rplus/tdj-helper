@@ -5,6 +5,11 @@
 	export let rolename = '';
 
 	let strategy = find_strategy_with_role(rolename);
+	if (!strategy) {
+		console.error('wrong strategy: ', rolename);
+	}
 </script>
 
-<Lineup {strategy} search_kwd='' />
+{#if strategy}
+	<Lineup {strategy} search_kwd='' />
+{/if}
