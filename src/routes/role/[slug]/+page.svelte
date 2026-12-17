@@ -129,12 +129,21 @@ $: {
 			<summary>raw data source:</summary>
 			<div class="details-ctx">
 				<ul>
+					{#if data.role.pinyin_tw}
+						<li>
+							<a
+								href={get_role_url_without_proxy(data.role.pinyin_tw, 'tw')}
+								rel="noopener"
+								target="_blank"
+							>official (tw)</a>
+						</li>
+					{/if}
 					<li>
 						<a
-							href={get_role_url_without_proxy(data.role.pinyin_tw || data.role.pinyin, data.role.pinyin_tw ? 'tw' : 'cn')}
+							href={get_role_url_without_proxy(data.role.pinyin, 'cn')}
 							rel="noopener"
 							target="_blank"
-						>official { data.role.pinyin_tw ? '(tw)' : '(cn)' }</a>
+						>official (cn)</a>
 					</li>
 					<li>
 						<a href={get_role_url_from_git(data.role, 'github')} rel="noopener" target="_blank">github</a>
